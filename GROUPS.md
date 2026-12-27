@@ -1,0 +1,7 @@
+# Observation composition groups
+
+Protocol harmod.observation/0.2 adds an optional groups array to the 0.1 snapshot; all other fields retain their original semantics. The 0.2 schema is observation-v0.2.schema.json. A consumer supporting both versions MUST continue to accept valid 0.1 snapshots.
+
+Each group references an existing module node as its parent and one or more existing child nodes by ID. Groups form a forest: a child has at most one parent, a parent appears in at most one declaration, and cycles and self-membership are forbidden. The producer declares actual composition boundaries, not presentation preferences. A consumer MAY fold a group into its parent for display and reveal the declared children when expanded; hidden edges are projected to the visible ancestor, and internal edges may be hidden, without changing any actual event or dependency. The consumer MUST preserve the raw event and its original node identity. A leaf has no inferred children. Layout and expansion are consumer-local and must not modify the producer or its packages.
+
+Conformance: a group with two existing children is accepted; an unknown child, duplicate parent, multiply owned child, cycle, or groups field in a 0.1 snapshot is rejected. Folding and unfolding must preserve actual graph identity, raw events and user layout.

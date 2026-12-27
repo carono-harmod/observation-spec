@@ -1,0 +1,32 @@
+[
+  {
+    "id": "O-001",
+    "expect": "accept",
+    "scenario": "An arbitrary composition with distinct IDs and run=null."
+  },
+  {
+    "id": "O-002",
+    "expect": "accept",
+    "scenario": "A completed run with ordered observed steps and valid references."
+  },
+  {
+    "id": "O-003",
+    "expect": "reject",
+    "scenario": "Duplicate node ID, link ID or dangling reference."
+  },
+  {
+    "id": "O-004",
+    "expect": "reject",
+    "scenario": "Unsupported protocol or non-increasing step sequence."
+  },
+  {
+    "id": "O-005",
+    "expect": "accept",
+    "scenario": "A differently named producer and arbitrary JSON payloads without changes to the consumer."
+  },
+  {
+    "id": "O-006",
+    "expect": "reject",
+    "scenario": "Claimed transfer link has a destination different from the step node."
+  }
+]
